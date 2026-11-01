@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ACME Works 사내 포털</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/app.js"></script>
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+ header{background:#1e293b;padding:16px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #334155}
+ .logo{font-weight:800;color:#38bdf8;font-size:19px}
+ form.search{margin-left:auto;display:flex;gap:8px}
+ input[type=text]{padding:9px 12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;width:240px}
+ button{background:#38bdf8;color:#0f172a;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+ .nav{display:flex;gap:14px;align-items:center}
+ .nav a{color:#94a3b8;text-decoration:none;font-size:14px}
+ .nav .badge{background:#38bdf8;color:#0f172a;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+ .wrap{max-width:860px;margin:32px auto;padding:0 20px}
+ .cards{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+ .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;flex:1;min-width:200px}
+ .card h3{margin:0 0 6px;color:#38bdf8}
+ .card p{margin:0;color:#94a3b8;font-size:14px}
+ .notice{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+ .notice h4{margin:0 0 4px}.notice p{margin:0;color:#94a3b8;font-size:14px}
+ .sec{background:#13223f;border:1px solid #334155;border-radius:10px;padding:16px 20px;margin-bottom:20px}
+ .sec h3{margin:0 0 10px;color:#38bdf8}
+ .err{color:#fca5a5;font-family:monospace;font-size:13px;white-space:pre-wrap}
+ .lab{background:#422006;border:1px solid #a16207;color:#fde68a;padding:9px 14px;border-radius:8px;margin-top:24px;font-size:13px}
+</style></head><body>
+<header>
+  <span class="logo">◎ ACME Works</span>
+  <span style="color:#94a3b8">사내 임직원 포털</span>
+  <form class="search" action="/search" method="get">
+    <input type="text" name="q" placeholder="공지 검색" value="{{ q or '' }}">
+    <button type="submit">검색</button>
+  </form>
+  <span class="nav">
+    <a href="/employees">직원 검색</a>
+    {% if me %}<span class="badge">{{ me['role'] }}</span><a href="/dashboard">대시보드</a><a href="/logout">로그아웃</a>
+    {% else %}<a href="/login">직원 로그인</a>{% endif %}
+  </span>
+</header>
+<div class="wrap">
+  {% if results is not none %}
+  <div class="sec">
+    <!-- [취약] 검색어 q 를 이스케이프 없이 반사 → 반사형 XSS -->
+    <h3>"{{ q|safe }}" 검색 결과</h3>
+    {% if err %}<div class="err">SQL 오류: {{ err }}</div>{% endif %}
+    {% for r in results %}
+      <div class="notice"><h4>{{ r['title'] }}</h4><p>{{ r['body'] }}</p></div>
+    {% else %}<div class="notice"><p>결과 없음</p></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="cards">
+    <div class="card"><h3>급여 명세</h3><p>월별 급여·공제 조회</p></div>
+    <div class="card"><h3>근태 관리</h3><p>출퇴근·연차·재택</p></div>
+    <div class="card"><h3>사내 공지</h3><p>부서별 공지·문서함</p></div>
+  </div>
+  <h2>사내 공지</h2>
+  {% for n in notices %}
+    <div class="notice"><h4>{{ n['title'] }}</h4><p>{{ n['body'] }}</p></div>
+  {% endfor %}
+  <div class="lab">⚠️ 연습용 격리 타깃 #1 (ACME 포털)입니다. 4단계 점검 방법론 실습 전용 · 가짜 데이터.</div>
+</div>
+</body></html>

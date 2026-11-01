@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>직원 로그인 · ACME Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/static/app.js"></script>
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0f172a;color:#e2e8f0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+ .box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:36px;width:340px}
+ .logo{font-weight:800;font-size:20px;color:#38bdf8;text-align:center;margin-bottom:4px}
+ h2{text-align:center;margin:0 0 22px;font-size:17px;color:#cbd5e1;font-weight:500}
+ label{display:block;font-size:13px;color:#94a3b8;margin:14px 0 6px}
+ input{width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:15px}
+ button{width:100%;margin-top:22px;background:#38bdf8;color:#0f172a;font-weight:700;padding:12px;border:0;border-radius:8px;font-size:15px;cursor:pointer}
+ .msg{color:#fca5a5;font-size:13px;margin-top:14px;text-align:center;min-height:18px}
+ .hint{margin-top:18px;font-size:12px;color:#64748b;text-align:center;line-height:1.6}
+ a{color:#64748b;text-decoration:none}
+</style></head><body>
+<form class="box" method="post" action="/login">
+  <div class="logo">◎ ACME Works</div>
+  <h2>임직원 로그인</h2>
+  <label>사번 / 아이디</label>
+  <input name="username" autocomplete="username" autofocus>
+  <label>비밀번호</label>
+  <input name="password" type="password" autocomplete="current-password">
+  <button type="submit">로그인</button>
+  <div class="msg">{{ msg }}</div>
+  <div class="hint">연습 계정: jkim / password<br><a href="/">← 홈으로</a></div>
+</form>
+</body></html>

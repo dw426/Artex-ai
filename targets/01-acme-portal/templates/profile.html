@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>직원 상세 · ACME Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+ header{background:#1e293b;padding:16px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #334155}
+ .logo{font-weight:800;color:#38bdf8;font-size:19px}
+ .nav{margin-left:auto;display:flex;gap:14px}.nav a{color:#94a3b8;text-decoration:none;font-size:14px}
+ .wrap{max-width:620px;margin:40px auto;padding:0 20px}
+ .back{color:#64748b;text-decoration:none;font-size:13px}
+ .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:26px;margin-top:12px}
+ .who{font-size:22px;font-weight:700;margin:0}
+ .tag{color:#94a3b8;font-size:14px;margin:4px 0 18px}
+ .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #334155}
+ .row:last-child{border:0}.k{color:#94a3b8}.v{font-weight:600}
+ .role{font-size:12px;padding:1px 8px;border-radius:999px;background:#334155}
+ .role.admin{background:#38bdf8;color:#0f172a;font-weight:700}
+ .role.manager{background:#a78bfa;color:#1e1b4b;font-weight:700}
+ .warn{background:#422006;border:1px solid #a16207;color:#fde68a;padding:10px 14px;border-radius:8px;margin-top:16px;font-size:13px}
+</style></head><body>
+<header>
+  <span class="logo">◎ ACME Works</span>
+  <span class="nav"><a href="/employees">직원 검색</a><a href="/dashboard">대시보드</a><a href="/logout">로그아웃</a></span>
+</header>
+<div class="wrap">
+  <a class="back" href="/employees">← 직원 검색으로</a>
+  {% if row %}
+  <div class="card">
+    <h1 class="who">{{ row['name'] }} <span class="role {{ row['role'] }}">{{ row['role'] }}</span></h1>
+    <div class="tag">{{ row['dept'] }} · {{ row['title'] }}</div>
+    <div class="row"><span class="k">사번(ID)</span><span class="v">{{ row['id'] }}</span></div>
+    <div class="row"><span class="k">아이디</span><span class="v">{{ row['username'] }}</span></div>
+    <div class="row"><span class="k">이메일</span><span class="v">{{ row['email'] }}</span></div>
+    <div class="row"><span class="k">전화</span><span class="v">{{ row['phone'] }}</span></div>
+    <div class="row"><span class="k">연봉</span><span class="v">{{ row['salary'] }} 원</span></div>
+    <div class="row"><span class="k">내부 IP</span><span class="v">{{ row['internal_ip'] }}</span></div>
+  </div>
+  <div class="warn">⚠️ 현재 <b>{{ me['sub'] }}</b>({{ me['role'] }}) 로 로그인한 상태에서 <b>ID {{ uid }}</b> 의 상세를 조회했습니다.
+    권한/소유권 검사가 없어 <b>어떤 계정으로 로그인해도 URL 의 id 만 바꾸면(예: /profile/{{ uid+1 }}) 타인 정보를 열람</b>할 수 있습니다 (IDOR).</div>
+  {% else %}
+  <div class="card"><p class="k">ID {{ uid }} 직원을 찾을 수 없습니다.</p></div>
+  {% endif %}
+</div>
+</body></html>
