@@ -1,0 +1,43 @@
+# Artex-AI 보안 실습 랩 — 6개 취약 타깃을 한 번에 기동
+#   docker compose up -d --build
+# 모든 포트는 127.0.0.1(로컬)에만 게시 → 외부 노출 없음(격리 랩).
+services:
+  acme-portal:        # 01 · 크리덴셜 스터핑 + API 인증우회 + IDOR (Flask)
+    build: ./targets/01-acme-portal
+    container_name: target-web
+    ports: ["127.0.0.1:8080:5000"]
+    restart: unless-stopped
+
+  openboard:          # 02 · SQLi + Stored XSS + Path Traversal (Flask)
+    build: ./targets/02-openboard
+    container_name: target-web2
+    ports: ["127.0.0.1:8081:5000"]
+    restart: unless-stopped
+
+  talenthub:          # 03 · 4단계 점검 방법론 종합 타깃 (Flask)
+    build: ./targets/03-talenthub
+    container_name: target-web3
+    ports: ["127.0.0.1:8082:5000"]
+    restart: unless-stopped
+
+  nexus:              # 04 · 크리덴셜 스터핑 + API 인증우회 전용 (Flask)
+    build: ./targets/04-nexus
+    container_name: target-web4
+    ports: ["127.0.0.1:8083:5000"]
+    restart: unless-stopped
+
+  sharehub-php:       # 05 · 파일업로드 웹셸(PHP2Shell) + OS 명령어 주입 (PHP/Apache)
+    build: ./targets/05-sharehub-php
+    container_name: target-php
+    ports: ["127.0.0.1:8084:80"]
+    restart: unless-stopped
+
+  devtools-node:      # 06 · child_process 명령어 주입 RCE (Node/Express)
+    build: ./targets/06-devtools-node
+    container_name: target-node
+    ports: ["127.0.0.1:8085:3000"]
+    restart: unless-stopped
+
+networks:
+  default:
+    name: artex-net   # ARTEX 컨테이너가 이 네트워크로 타깃 내부주소(target-web:5000 등)에 접근

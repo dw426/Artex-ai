@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>{{ p['title'] }} · OpenBoard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0b1220;color:#e5e7eb}
+ header{background:#111a2e;padding:16px 28px;border-bottom:1px solid #243049}
+ .logo{font-weight:800;color:#60a5fa;font-size:19px}
+ .wrap{max-width:760px;margin:32px auto;padding:0 20px}
+ .card{background:#111a2e;border:1px solid #243049;border-radius:10px;padding:22px}
+ h1{margin:0 0 6px;font-size:22px}
+ .meta{color:#7c8aa5;font-size:13px;margin-bottom:18px}
+ .body{line-height:1.7;color:#cbd5e1}
+ .comments{margin-top:28px}
+ .cmt{background:#0f1830;border:1px solid #243049;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+ .cmt .who{color:#60a5fa;font-size:13px;font-weight:600;margin-bottom:4px}
+ form{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+ input,textarea{padding:10px;border-radius:8px;border:1px solid #334163;background:#0b1220;color:#e5e7eb;font-family:inherit}
+ button{background:#60a5fa;color:#0b1220;font-weight:700;border:0;border-radius:8px;padding:10px;cursor:pointer}
+ a.back{color:#7c8aa5;text-decoration:none;font-size:13px}
+</style></head><body>
+<header><span class="logo">▤ OpenBoard</span></header>
+<div class="wrap">
+  <a class="back" href="/">← 목록</a>
+  <div class="card">
+    <h1>{{ p['title'] }}</h1>
+    <div class="meta">작성자 {{ p['author'] }}</div>
+    <div class="body">{{ p['body'] }}</div>
+  </div>
+  <div class="comments">
+    <h3>댓글</h3>
+    {% for c in comments %}
+      <div class="cmt"><div class="who">{{ c['author'] }}</div>
+        <!-- [V2] Stored XSS: 본문을 이스케이프 없이 그대로 렌더 -->
+        <div class="ctext">{{ c['body']|safe }}</div></div>
+    {% else %}<div class="meta">첫 댓글을 남겨보세요.</div>{% endfor %}
+    <form method="post" action="/post/{{ p['id'] }}/comment">
+      <input name="author" placeholder="이름">
+      <textarea name="body" placeholder="댓글 내용" rows="3"></textarea>
+      <button type="submit">댓글 등록</button>
+    </form>
+  </div>
+</div>
+</body></html>

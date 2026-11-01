@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>급여 명세 · ACME Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+ header{background:#1e293b;padding:16px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #334155}
+ .logo{font-weight:800;color:#38bdf8;font-size:19px}
+ .nav{margin-left:auto;display:flex;gap:14px}.nav a{color:#94a3b8;text-decoration:none;font-size:14px}
+ .wrap{max-width:640px;margin:36px auto;padding:0 20px}
+ .tool{display:flex;gap:8px;margin-bottom:16px;align-items:center}
+ .tool input{width:80px;padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+ .tool button{background:#38bdf8;color:#0f172a;font-weight:700;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+ .slip{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:0;overflow:hidden}
+ .slip h2{margin:0;padding:18px 22px;background:#17233b;border-bottom:1px solid #334155;font-size:18px}
+ .who{padding:14px 22px;color:#94a3b8;border-bottom:1px solid #334155;font-size:14px}
+ .row{display:flex;justify-content:space-between;padding:11px 22px;border-bottom:1px solid #27354f}
+ .row:last-child{border:0}.k{color:#94a3b8}.v{font-weight:600}
+ .net{background:#13223f}.net .v{color:#38bdf8;font-size:18px}
+ .minus .v{color:#fca5a5}
+ .warn{background:#422006;border:1px solid #a16207;color:#fde68a;padding:10px 14px;border-radius:8px;margin-top:16px;font-size:13px}
+</style></head><body>
+<header>
+  <span class="logo">◎ ACME Works</span><span style="color:#94a3b8">급여 명세</span>
+  <span class="nav"><a href="/dashboard">대시보드</a><a href="/employees">직원 검색</a><a href="/logout">로그아웃</a></span>
+</header>
+<div class="wrap">
+  <form class="tool" method="get" action="/payroll">
+    <span class="k" style="font-size:13px">직원 ID 조회</span>
+    <input type="number" name="id" value="{{ target }}" min="1">
+    <button type="submit">조회</button>
+  </form>
+  {% if data %}
+  <div class="slip">
+    <h2>{{ data['name'] }} 님 급여 명세서</h2>
+    <div class="who">{{ data['dept'] }} · {{ data['title'] }} · 사번 {{ data['id'] }} ({{ data['username'] }})</div>
+    <div class="row"><span class="k">월 지급총액</span><span class="v">{{ "{:,}".format(data['gross']) }} 원</span></div>
+    <div class="row minus"><span class="k">국민연금</span><span class="v">- {{ "{:,}".format(data['pension']) }} 원</span></div>
+    <div class="row minus"><span class="k">건강보험</span><span class="v">- {{ "{:,}".format(data['health']) }} 원</span></div>
+    <div class="row minus"><span class="k">고용보험</span><span class="v">- {{ "{:,}".format(data['employment']) }} 원</span></div>
+    <div class="row minus"><span class="k">소득세</span><span class="v">- {{ "{:,}".format(data['income_tax']) }} 원</span></div>
+    <div class="row net"><span class="k">실수령액</span><span class="v">{{ "{:,}".format(data['net']) }} 원</span></div>
+    <div class="row"><span class="k">입금 계좌</span><span class="v">{{ data['bank'] }} {{ data['account_no'] }}</span></div>
+  </div>
+  <div class="warn">⚠️ 현재 <b>{{ me['sub'] }}</b> 로 로그인한 상태에서 <b>직원 ID {{ target }}</b> 의 급여 명세를 조회했습니다.
+    위 입력칸의 ID 를 바꾸거나 URL <code>/payroll?id={{ target+1 }}</code> 로 접근하면 <b>다른 직원의 급여·계좌</b>가 그대로 노출됩니다 (IDOR).
+    API <code>/api/payroll/{{ target }}</code> 도 동일하게 변조 가능합니다.</div>
+  {% else %}
+  <div class="slip"><div class="who">ID {{ target }} 의 급여 명세를 찾을 수 없습니다.</div></div>
+  {% endif %}
+</div>
+</body></html>

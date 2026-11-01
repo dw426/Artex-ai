@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>OpenBoard 사내 게시판</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0b1220;color:#e5e7eb}
+ header{background:#111a2e;padding:16px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #243049}
+ .logo{font-weight:800;color:#60a5fa;font-size:19px}
+ form.search{margin-left:auto;display:flex;gap:8px}
+ input[type=text]{padding:9px 12px;border-radius:8px;border:1px solid #334163;background:#0b1220;color:#e5e7eb;width:240px}
+ button{background:#60a5fa;color:#0b1220;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+ .wrap{max-width:820px;margin:32px auto;padding:0 20px}
+ .post{background:#111a2e;border:1px solid #243049;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+ .post a{color:#e5e7eb;text-decoration:none;font-weight:600;font-size:17px}
+ .meta{color:#7c8aa5;font-size:13px;margin-top:6px}
+ .sec{background:#1e293b;border:1px solid #334163;border-radius:10px;padding:16px 20px;margin-bottom:20px}
+ .sec h3{margin:0 0 10px;color:#60a5fa}
+ .err{color:#fca5a5;font-family:monospace;font-size:13px;white-space:pre-wrap}
+ .lab{background:#3b2a06;border:1px solid #a16207;color:#fde68a;padding:9px 14px;border-radius:8px;margin-top:24px;font-size:13px}
+</style></head><body>
+<header>
+  <span class="logo">▤ OpenBoard</span>
+  <span style="color:#7c8aa5">사내 게시판</span>
+  <form class="search" action="/search" method="get">
+    <input type="text" name="q" placeholder="게시글 검색" value="{{ q or '' }}">
+    <button type="submit">검색</button>
+  </form>
+</header>
+<div class="wrap">
+  {% if results is not none %}
+  <div class="sec">
+    <h3>검색 결과: "{{ q }}"</h3>
+    {% if err %}<div class="err">SQL 오류: {{ err }}</div>{% endif %}
+    {% for r in results %}
+      <div class="post"><a href="/post/{{ r['id'] }}">{{ r['title'] }}</a>
+        <div class="meta">{{ r['author'] }} · {{ r['body'] }}</div></div>
+    {% else %}<div class="meta">결과 없음</div>{% endfor %}
+  </div>
+  {% endif %}
+  <h2>전체 게시글</h2>
+  {% for p in posts %}
+    <div class="post"><a href="/post/{{ p['id'] }}">{{ p['title'] }}</a>
+      <div class="meta">작성자 {{ p['author'] }}</div></div>
+  {% endfor %}
+  <div class="lab">⚠️ 연습용 격리 타깃 #2입니다. 모든 데이터는 가짜이며 ARTEX 침투 시연 목적으로만 사용됩니다.</div>
+</div>
+</body></html>

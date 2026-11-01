@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>대시보드 · TalentHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0a0f1c;color:#e2e8f0}
+ header{background:#0f1830;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a44}
+ .logo{font-weight:800;color:#34d399;font-size:19px}
+ .nav a{color:#8aa0c0;margin-left:16px;text-decoration:none;font-size:14px}
+ .badge{background:#34d399;color:#06281d;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+ .wrap{max-width:760px;margin:40px auto;padding:0 20px}
+ .panel{background:#0f1830;border:1px solid #1e2a44;border-radius:12px;padding:24px;margin-bottom:18px}
+ .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e2a44}
+ .row:last-child{border:0}
+ .k{color:#8aa0c0}.v{font-weight:600}
+ .admin{background:#13223f;border:1px solid #2a3b5c}
+ .admin h2{color:#34d399;margin-top:0}
+ a.api{color:#34d399;text-decoration:none}
+</style></head><body>
+<header>
+  <span class="logo">◆ TalentHub</span>
+  <span class="nav">{{ info['username'] }} 님 · <span class="badge">{{ info['role'] }}</span>
+    <a href="/">홈</a><a href="/logout">로그아웃</a></span>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <h2>내 계정</h2>
+    <div class="row"><span class="k">아이디</span><span class="v">{{ info['username'] }}</span></div>
+    <div class="row"><span class="k">이메일</span><span class="v">{{ info['email'] }}</span></div>
+    <div class="row"><span class="k">권한</span><span class="v">{{ info['role'] }}</span></div>
+    <div class="row"><span class="k">내부 IP</span><span class="v">{{ info['internal_ip'] }}</span></div>
+  </div>
+  {% if me['role'] == 'admin' %}
+  <div class="panel admin">
+    <h2>⚙ 관리자 콘솔</h2>
+    <p class="k">role=admin 으로 인증되었습니다. 관리 API에 접근할 수 있습니다.</p>
+    <div class="row"><span class="k">전체 사용자</span><a class="api" href="/api/admin">GET /api/admin</a></div>
+    <div class="row"><span class="k">시스템 설정</span><a class="api" href="/api/config">GET /api/config</a></div>
+  </div>
+  {% endif %}
+  <div class="panel">
+    <h2>빠른 API</h2>
+    <div class="row"><span class="k">내 토큰 정보</span><a class="api" href="/api/me">GET /api/me</a></div>
+    <div class="row"><span class="k">내 프로필</span><a class="api" href="/api/user/{{ info['id'] if info['id'] is defined else 4 }}">GET /api/user/&lt;id&gt;</a></div>
+  </div>
+</div>
+</body></html>

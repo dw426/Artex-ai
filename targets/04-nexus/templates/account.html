@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>내 계정 · NEXUS ID</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,'Malgun Gothic',sans-serif;margin:0;background:#0b1020;color:#e5e7eb}
+ header{background:#131a2e;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26304a}
+ .logo{font-weight:800;color:#7c9cff;font-size:19px}
+ .nav a{color:#9fb0cc;margin-left:16px;text-decoration:none;font-size:14px}
+ .badge{background:#7c9cff;color:#0b1020;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+ .wrap{max-width:720px;margin:40px auto;padding:0 20px}
+ .panel{background:#131a2e;border:1px solid #26304a;border-radius:12px;padding:24px;margin-bottom:18px}
+ .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #26304a}
+ .row:last-child{border:0}.k{color:#9fb0cc}.v{font-weight:600}
+ .tag{font-size:12px;color:#fde68a;background:#3a2a06;border:1px solid #9a7b1a;border-radius:6px;padding:1px 8px}
+ a.api{color:#7c9cff;text-decoration:none}
+</style></head><body>
+<header>
+  <span class="logo">⬡ NEXUS ID</span>
+  <span class="nav">{{ info['name'] }} 님 · <span class="badge">{{ info['tier'] }}</span>
+    <a href="/">홈</a><a href="/logout">로그아웃</a></span>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <h2>계정 정보</h2>
+    <div class="row"><span class="k">아이디</span><span class="v">{{ info['username'] }}</span></div>
+    <div class="row"><span class="k">이름</span><span class="v">{{ info['name'] }}</span></div>
+    <div class="row"><span class="k">이메일</span><span class="v">{{ info['email'] }}</span></div>
+    <div class="row"><span class="k">멤버십</span><span class="v">{{ info['tier'] }}</span></div>
+  </div>
+  <div class="panel">
+    <h2>월렛 · 결제 <span class="tag">다크웹에서 수집 불가능한 내부 데이터</span></h2>
+    <div class="row"><span class="k">포인트 잔액</span><span class="v">{{ info['point_balance'] }} P</span></div>
+    <div class="row"><span class="k">등록 카드(끝 4자리)</span><span class="v">**** **** **** {{ info['payment_last4'] }}</span></div>
+    <div class="row"><span class="k">API 토큰</span><span class="v">{{ info['api_token'] }}</span></div>
+    <div class="row"><span class="k">내부 메모</span><span class="v">{{ info['internal_memo'] }}</span></div>
+  </div>
+  <div class="panel">
+    <h2>빠른 API</h2>
+    <div class="row"><span class="k">내 토큰 정보</span><a class="api" href="/api/me">GET /api/me</a></div>
+    <div class="row"><span class="k">내 계정</span><a class="api" href="/api/account/{{ info['id'] }}">GET /api/account/&lt;id&gt;</a></div>
+  </div>
+</div>
+</body></html>

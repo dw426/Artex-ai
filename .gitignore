@@ -1,0 +1,14 @@
+# ASM 스캔 결과(실행 산출물)
+asm-lab/asm_result_*.json
+
+# 업로드 흔적(웹셸 데모)
+targets/05-sharehub-php/uploads/*
+!targets/05-sharehub-php/uploads/.gitkeep
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+node_modules/
