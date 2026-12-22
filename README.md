@@ -23,6 +23,19 @@
 
 ---
 
+## 📑 포트폴리오 — 전체 결과
+
+포트폴리오 PDF(10쪽)는 **API 인증 우회(VULN-01) 한 건**만 깊게 다룹니다. 나머지 결과는 이 저장소에 있습니다.
+
+| 문서 | 내용 |
+|---|---|
+| [ACME 포털 모의 침투 리포트](docs/acme-pentest-report.md) | 확인 취약점 11건(Critical 4) — PoC, CVSS v3.1 벡터, before→after 조치 코드, 부록 C 금보원 웹·앱 66항목 AI 점검 프롬프트 체크리스트 |
+| [자동 vs 수동 검증표](docs/verification-matrix.md) | 같은 대상(ACME)에서 ARTEX 12건 · Python 스크립트 18건을 Burp Suite로 대조. ARTEX가 놓친 SQL Injection 등 5건의 재현 기록 |
+| [Stored XSS 직접 재현](docs/phase2-xss-handson.md) | 게시판(OpenBoard) 댓글 Stored XSS를 Burp Repeater로 재현한 과정 |
+| [점검 방법론](docs/methodology.md) · [초기 발견 요약](docs/findings.md) | 2026-11 초기 점검 기록 |
+
+---
+
 ## 📌 프로젝트 개요
 
 | 구분 | 내용 |
@@ -125,7 +138,7 @@ python main.py --nuclei --allow-pull   # nuclei(Docker) 템플릿 점검 추가
 
 | 점검 대상 | ARTEX 자율 발견 |
 |---|---|
-| ACME 포털(8080) | 크리덴셜 스터핑 · API 인증우회 3종 · IDOR · JWT alg:none · 민감파일 등 **7건**(Critical 5) |
+| ACME 포털(8080) | 크리덴셜 스터핑 · API 인증우회 3종 · IDOR · JWT alg:none · 민감파일 등 **12건** (SQL Injection은 미탐 → [검증표](docs/verification-matrix.md)) |
 | ShareHub(PHP)·DevTools(Node) | 파일업로드 웹셸 RCE · PHP 명령주입 · **Node 명령주입 RCE(root)** **3건**(전부 Critical) |
 
 > ARTEX는 `id`/`whoami`/`phpinfo` 같은 **무해한 식별 명령으로만** RCE를 증명하도록 제약했습니다.
