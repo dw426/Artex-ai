@@ -25,7 +25,7 @@
 
 ## 📑 포트폴리오 — 전체 결과
 
-포트폴리오 PDF(10쪽)는 **API 인증 우회(VULN-01) 한 건**만 깊게 다룹니다. 나머지 결과는 이 저장소에 있습니다.
+**제출용 포트폴리오**([Kim_Dongwook_portfolio_auth-bypass.pptx](Kim_Dongwook_portfolio_auth-bypass.pptx), 11장)는 **API 인증·인가 우회 공격 체인(VULN-01·02·04·05) 한 갈래**만 깊게 다룹니다. 나머지 전체 결과는 이 저장소에 있습니다.
 
 | 문서 | 내용 |
 |---|---|
