@@ -31,7 +31,7 @@
 |---|---|:--:|:--:|:--:|---|:--:|
 | A1 | 인증 우회 — 무효 토큰 수락 (`/api/account`) | ● critical | ● critical | ⬜ | 일치 | ⬜ |
 | A2 | 인가 우회 — 백도어 헤더(`X-Debug-Auth`) | ● critical | ● critical | ⬜ | 일치 | ⬜ |
-| A3 | 인가 우회 — 권한 헤더 조작(`X-User-Role`) | ● critical | ● critical | ⬜ | 일치 | ⬜ |
+| A3 | 인가 우회 — 권한 헤더 조작(`X-User-Role`) | ● critical | ● critical | ✅ | 일치 → Burp Repeater 재현 완료: 로그인 없이 `X-User-Role: admin` → 200, 전 직원 자격증명 반환(리포트 VULN-01 캡처) | ✅ |
 | A4 | JWT `alg:none` 서명 우회 | ● critical | ● critical | ⬜ | 일치 | ⬜ |
 | A5 | IDOR — 급여/프로필/계좌 열람 | ● high | ● high | ⬜ | 일치 | ⬜ |
 | A6 | 크리덴셜 스터핑(속도제한·잠금 부재) | ● critical | ● high (NO-RATELIMIT) | ⬜ | **심각도 불일치**: ARTEX crit / ASM high | ⬜ |
