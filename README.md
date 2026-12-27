@@ -42,4 +42,3 @@ Python · Docker · Burp Suite · ARTEX(AI 자율 점검) — 타깃은 Flask / 
 ## 참고 자료
 
 - 종합 리포트: [`docs/acme-pentest-report.md`](docs/acme-pentest-report.md) — 취약점 11종 상세·CVSS·조치
-- 포트폴리오 슬라이드: [`docs/Kim_Dongwook_portfolio_auth-bypass.pptx`](docs/Kim_Dongwook_portfolio_auth-bypass.pptx)
