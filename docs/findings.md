@@ -30,7 +30,7 @@
 ### B-1. ACME 중심 점검 (8080·8081·8084) — 검증표 기준값
 
 `python main.py --only 8080,8081,8084` 결과: **ACME 18 · OpenBoard 5 · ShareHub 3 = 26건**
-(원본 결과 JSON: [`../asm-lab/results/asm_result_20261211.json`](../asm-lab/results/asm_result_20261211.json))
+(원본 결과 JSON: [`../asm-lab/results/asm_result_20261211.json`](../01-artex/asm-scanner/results/asm_result_20261211.json))
 
 ACME 18건은 [자동 vs 수동 검증표](verification-matrix.md)에서 ARTEX 자동 점검(12건)과 대조하는 기준값이다. ARTEX가 놓친 SQL Injection 등을 수동(Burp)으로 메운 과정은 그 문서에 정리했다.
 

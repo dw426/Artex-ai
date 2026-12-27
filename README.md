@@ -25,7 +25,7 @@
 
 ## 📑 포트폴리오 — 전체 결과
 
-**제출용 포트폴리오**([Kim_Dongwook_portfolio_auth-bypass.pptx](Kim_Dongwook_portfolio_auth-bypass.pptx), 13장)는 **API 인증·인가 우회 공격 체인(VULN-01·02·04·05) 한 갈래**를 정찰→권한우회→키노출→JWT 위조→IDOR로 깊게 추적하고, 조치 후 재검증(200→403)까지 실측으로 다룹니다. 나머지 전체 결과(웹 취약점 11종·금융보안원 66항목 매핑 등)는 이 저장소에 있습니다.
+**제출용 포트폴리오**([Kim_Dongwook_portfolio_auth-bypass.pptx](docs/Kim_Dongwook_portfolio_auth-bypass.pptx), 13장)는 **API 인증·인가 우회 공격 체인(VULN-01·02·04·05) 한 갈래**를 정찰→권한우회→키노출→JWT 위조→IDOR로 깊게 추적하고, 조치 후 재검증(200→403)까지 실측으로 다룹니다. 나머지 전체 결과(웹 취약점 11종·금융보안원 66항목 매핑 등)는 이 저장소에 있습니다.
 
 | 문서 | 내용 |
 |---|---|
@@ -126,7 +126,7 @@ python main.py --only 8080     # ACME 단독 — 리포트·검증표의 18건 �
 python main.py --nuclei --allow-pull   # nuclei(Docker) 템플릿 점검 추가
 ```
 
-**실행 결과(타깃별)**: ACME(8080) **18건** · OpenBoard(8081) 5건 · ShareHub(8084) 3건 = **26건** (2026-12-11 실행, [`asm-lab/results/asm_result_20261211.json`](asm-lab/results/asm_result_20261211.json)). NEXUS(8083)·DevTools(8085)는 인증우회·RCE 프로파일로 추가 점검.
+**실행 결과(타깃별)**: ACME(8080) **18건** · OpenBoard(8081) 5건 · ShareHub(8084) 3건 = **26건** (2026-12-11 실행, [`asm-lab/results/asm_result_20261211.json`](01-artex/asm-scanner/results/asm_result_20261211.json)). NEXUS(8083)·DevTools(8085)는 인증우회·RCE 프로파일로 추가 점검.
 > ACME 18건은 [자동 vs 수동 검증표](docs/verification-matrix.md)에서 ARTEX 자동 점검(12건)과 대조한 기준값이다. OpenBoard는 Path Traversal 1건이 리눅스(`/etc/passwd`) 기준으로 포함돼 5건.
 
 ---

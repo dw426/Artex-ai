@@ -1,4 +1,4 @@
-# Artex-AI 보안 실습 랩 — 6개 취약 타깃을 한 번에 기동
+# Artex-AI 보안 실습 랩 — 5개 취약 타깃을 한 번에 기동
 #   docker compose up -d --build
 # 모든 포트는 127.0.0.1(로컬)에만 게시 → 외부 노출 없음(격리 랩).
 services:
@@ -12,12 +12,6 @@ services:
     build: ./targets/02-openboard
     container_name: target-web2
     ports: ["127.0.0.1:8081:5000"]
-    restart: unless-stopped
-
-  talenthub:          # 03 · 4단계 점검 방법론 종합 타깃 (Flask)
-    build: ./targets/03-talenthub
-    container_name: target-web3
-    ports: ["127.0.0.1:8082:5000"]
     restart: unless-stopped
 
   nexus:              # 04 · 크리덴셜 스터핑 + API 인증우회 전용 (Flask)
