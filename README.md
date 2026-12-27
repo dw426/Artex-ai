@@ -107,13 +107,13 @@ flowchart LR
 ## 🔍 ASM 자동화 파이프라인 (`asm-lab/`)
 
 공격자 관점으로 자산을 발견·점검하는 **5단계 Python 파이프라인**. 설치 의존성 없이(순수 Python + requests) 즉시 실행되며,
-선택적으로 `nuclei`(Docker)를 붙일 수 있습니다. 대상은 **8083·8084·8085** 3종(인증·RCE)에 집중합니다.
+선택적으로 `nuclei`(Docker)를 붙일 수 있습니다. 랩 타깃(8080·8081·8083·8084·8085)을 타깃 유형별 프로파일로 점검하며, `--only` 로 일부만 돌릴 수 있습니다.
 
 | 단계 | 모듈 | 설명 |
 |---|---|---|
 | 1 Discovery | 포트 스캔 + HTTP 프로브 | 열린 포트·서비스·상태·제목·헤더 수집 |
 | 2 Fingerprint | 기술스택 + 경로/엔드포인트 열거 | 서버/버전 추정, 민감경로·API 열거 |
-| 3 Assessment | 공통 + 유형별 점검 | `web_auth`(스터핑·인증우회) / `php_rce` / `node_rce` 프로파일 |
+| 3 Assessment | 공통 + 유형별 점검 | `web_auth`(ACME)·`web_inject`(OpenBoard)·`web_auth_nexus`(NEXUS)·`php_rce`·`node_rce` 프로파일 |
 | 4 Inventory | 구조화 JSON | `{host,port,service,version,tech,findings[],severity}` |
 | 5 Diff | 변화 탐지 | 이전 baseline 대비 신규 포트/엔드포인트/취약점만 추출 |
 
@@ -121,12 +121,13 @@ flowchart LR
 
 ```bash
 cd asm-lab
-python main.py                 # 8083/8084/8085 전체 스캔
-python main.py --only 8084     # 특정 타깃만
+python main.py                 # 전체 타깃 스캔
+python main.py --only 8080     # ACME 단독 — 리포트·검증표의 18건 재현
 python main.py --nuclei --allow-pull   # nuclei(Docker) 템플릿 점검 추가
 ```
 
-**최근 실행 결과(요약)**: 총 16 findings — Critical 8(인증우회 4 + RCE 4), High 2, Medium 3, Low 3
+**실행 결과(타깃별)**: ACME(8080) **18건** · OpenBoard(8081) 5건 · ShareHub(8084) 3건 = **26건** (2026-12-11 실행, [`asm-lab/results/asm_result_20261211.json`](asm-lab/results/asm_result_20261211.json)). NEXUS(8083)·DevTools(8085)는 인증우회·RCE 프로파일로 추가 점검.
+> ACME 18건은 [자동 vs 수동 검증표](docs/verification-matrix.md)에서 ARTEX 자동 점검(12건)과 대조한 기준값이다. OpenBoard는 Path Traversal 1건이 리눅스(`/etc/passwd`) 기준으로 포함돼 5건.
 
 ---
 

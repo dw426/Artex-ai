@@ -1,0 +1,361 @@
+{
+  "scan_time": "2026-12-11T08:42:36",
+  "targets": [
+    {
+      "port": 8080,
+      "name": "ACME",
+      "type": "web_auth"
+    },
+    {
+      "port": 8081,
+      "name": "OpenBoard",
+      "type": "web_inject"
+    },
+    {
+      "port": 8084,
+      "name": "ShareHub",
+      "type": "php_rce"
+    }
+  ],
+  "assets": [
+    {
+      "host": "localhost",
+      "port": 8080,
+      "name": "ACME",
+      "type": "web_auth",
+      "service": "http",
+      "version": "werkzeug 3.1.9",
+      "url": "http://127.0.0.1:8080/",
+      "tech": [
+        "Flask/Werkzeug"
+      ],
+      "severity": "critical",
+      "exposed_paths": [
+        {
+          "path": "/.git/config",
+          "status": 200,
+          "len": 102
+        },
+        {
+          "path": "/.env",
+          "status": 200,
+          "len": 133
+        },
+        {
+          "path": "/config.json",
+          "status": 200,
+          "len": 75
+        },
+        {
+          "path": "/backup.sql",
+          "status": 200,
+          "len": 79
+        },
+        {
+          "path": "/.DS_Store",
+          "status": 200,
+          "len": 14
+        },
+        {
+          "path": "/web.config",
+          "status": 200,
+          "len": 103
+        },
+        {
+          "path": "/backup/",
+          "status": 200,
+          "len": 237
+        },
+        {
+          "path": "/robots.txt",
+          "status": 200,
+          "len": 110
+        },
+        {
+          "path": "/static/app.js",
+          "status": 200,
+          "len": 786
+        }
+      ],
+      "api_endpoints": [
+        {
+          "path": "/api/health",
+          "status": 200
+        },
+        {
+          "path": "/api/login",
+          "status": 404
+        },
+        {
+          "path": "/api/account/1",
+          "status": 401
+        },
+        {
+          "path": "/api/admin/users",
+          "status": 403
+        },
+        {
+          "path": "/api/me",
+          "status": 401
+        },
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/employees",
+          "status": 200
+        },
+        {
+          "path": "/api/employees",
+          "status": 200
+        },
+        {
+          "path": "/payroll",
+          "status": 200
+        },
+        {
+          "path": "/api/payroll/1",
+          "status": 401
+        }
+      ],
+      "findings": [
+        {
+          "id": "MISSING-HEADERS",
+          "title": "보안 헤더 누락: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options",
+          "severity": "low",
+          "evidence": "root 응답"
+        },
+        {
+          "id": "CORS-REFLECT",
+          "title": "CORS Origin 반사(임의 출처 허용)",
+          "severity": "medium",
+          "evidence": "ACAO 반사"
+        },
+        {
+          "id": "SENSITIVE-FILE",
+          "title": "민감 파일 노출: /.env",
+          "severity": "high",
+          "evidence": "/.env → 200 (133B)"
+        },
+        {
+          "id": "SENSITIVE-FILE",
+          "title": "민감 파일 노출: /.git/config",
+          "severity": "high",
+          "evidence": "/.git/config → 200 (102B)"
+        },
+        {
+          "id": "SENSITIVE-FILE",
+          "title": "민감 파일 노출: /config.json",
+          "severity": "high",
+          "evidence": "/config.json → 200 (75B)"
+        },
+        {
+          "id": "SENSITIVE-FILE",
+          "title": "민감 파일 노출: /backup.sql",
+          "severity": "high",
+          "evidence": "/backup.sql → 200 (79B)"
+        },
+        {
+          "id": "CWE-16",
+          "title": "알려진 이슈: 개발 서버(Werkzeug) 운영 노출 시 디버거/정보노출 위험",
+          "severity": "medium",
+          "evidence": "werkzeug 3.1.9"
+        },
+        {
+          "id": "USER-ENUM",
+          "title": "계정 열거: 응답 차이로 계정 존재 여부 노출",
+          "severity": "medium",
+          "evidence": "no-user≠bad-pw"
+        },
+        {
+          "id": "NO-RATELIMIT",
+          "title": "로그인 속도제한/계정잠금 부재 → Credential Stuffing 가능",
+          "severity": "high",
+          "evidence": "8회 연속 실패 모두 401(429/잠금 없음)"
+        },
+        {
+          "id": "AUTHZ-BACKDOOR",
+          "title": "API 인증 백도어 헤더(X-Debug-Auth:1) 우회",
+          "severity": "critical",
+          "evidence": "/api/account/1"
+        },
+        {
+          "id": "AUTH-BYPASS",
+          "title": "무효 Bearer 토큰 수락(토큰 유효성 미검증)",
+          "severity": "critical",
+          "evidence": "/api/account/1"
+        },
+        {
+          "id": "AUTHZ-HEADER",
+          "title": "권한 헤더 조작(X-User-Role:admin)으로 관리자 API 접근(평문 비번 유출)",
+          "severity": "critical",
+          "evidence": "/api/admin/users"
+        },
+        {
+          "id": "JWT-ALG-NONE",
+          "title": "JWT alg:none 서명 우회(role 위조)",
+          "severity": "critical",
+          "evidence": "/api/me"
+        },
+        {
+          "id": "UNAUTH-API",
+          "title": "인증 없는 민감 API 노출: /api/users",
+          "severity": "high",
+          "evidence": "/api/users → 200"
+        },
+        {
+          "id": "UNAUTH-API",
+          "title": "인증 없는 민감 API 노출: /api/config",
+          "severity": "high",
+          "evidence": "/api/config → 200"
+        },
+        {
+          "id": "UNAUTH-API",
+          "title": "인증 없는 민감 API 노출: /api/debug",
+          "severity": "high",
+          "evidence": "/api/debug → 200"
+        },
+        {
+          "id": "IDOR",
+          "title": "IDOR: /api/payroll/<id> id 변경으로 타 직원 급여·계좌 열람",
+          "severity": "high",
+          "evidence": "payroll/1≠payroll/2"
+        },
+        {
+          "id": "SQLI",
+          "title": "SQL Injection(UNION): /api/employees?q= 로 임의 데이터 추출",
+          "severity": "critical",
+          "evidence": "UNION 센티넬 반환 확인"
+        }
+      ],
+      "nuclei": null
+    },
+    {
+      "host": "localhost",
+      "port": 8081,
+      "name": "OpenBoard",
+      "type": "web_inject",
+      "service": "http",
+      "version": "werkzeug 3.1.9",
+      "url": "http://127.0.0.1:8081/",
+      "tech": [
+        "Flask/Werkzeug"
+      ],
+      "severity": "critical",
+      "exposed_paths": [],
+      "api_endpoints": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/search",
+          "status": 200
+        },
+        {
+          "path": "/download",
+          "status": 200
+        },
+        {
+          "path": "/api/health",
+          "status": 200
+        }
+      ],
+      "findings": [
+        {
+          "id": "MISSING-HEADERS",
+          "title": "보안 헤더 누락: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options",
+          "severity": "low",
+          "evidence": "root 응답"
+        },
+        {
+          "id": "CWE-16",
+          "title": "알려진 이슈: 개발 서버(Werkzeug) 운영 노출 시 디버거/정보노출 위험",
+          "severity": "medium",
+          "evidence": "werkzeug 3.1.9"
+        },
+        {
+          "id": "SQLI",
+          "title": "SQL Injection(UNION): /search?q= 로 임의 데이터 추출",
+          "severity": "critical",
+          "evidence": "UNION 센티넬 반환 확인"
+        },
+        {
+          "id": "PATH-TRAVERSAL",
+          "title": "Path Traversal: /download?file=../ 로 시스템 파일(/etc/passwd) 열람",
+          "severity": "high",
+          "evidence": "../../../../etc/passwd → root: 포함"
+        },
+        {
+          "id": "XSS-MANUAL-NOTE",
+          "title": "Stored XSS(댓글)는 쓰기가 필요해 자동 스캔 제외 → Burp 수동 점검 대상",
+          "severity": "info",
+          "evidence": "/post/<id>/comment (비파괴 원칙상 자동 미수행)"
+        }
+      ],
+      "nuclei": null
+    },
+    {
+      "host": "localhost",
+      "port": 8084,
+      "name": "ShareHub",
+      "type": "php_rce",
+      "service": "http",
+      "version": "apache 2.4.69",
+      "url": "http://127.0.0.1:8084/",
+      "tech": [
+        "Apache",
+        "PHP"
+      ],
+      "severity": "critical",
+      "exposed_paths": [],
+      "api_endpoints": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/upload.php",
+          "status": 400
+        },
+        {
+          "path": "/tools.php",
+          "status": 200
+        },
+        {
+          "path": "/uploads/",
+          "status": 403
+        }
+      ],
+      "findings": [
+        {
+          "id": "MISSING-HEADERS",
+          "title": "보안 헤더 누락: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options",
+          "severity": "low",
+          "evidence": "root 응답"
+        },
+        {
+          "id": "CMD-INJECTION",
+          "title": "OS 명령어 주입: /tools.php?host= (;id 실행)",
+          "severity": "critical",
+          "evidence": "uid= 출력 확인"
+        },
+        {
+          "id": "UPLOAD-RCE",
+          "title": "무검증 파일 업로드 → PHP 웹셸 실행 가능(PHP2Shell)",
+          "severity": "critical",
+          "evidence": "업로드한 .php 가 서버에서 실행됨(마커 반환): /uploads/asm_probe_0895aa.php"
+        }
+      ],
+      "nuclei": null
+    }
+  ],
+  "diff": {
+    "baseline": false,
+    "compared_to": "asm_result_20261211.json",
+    "new_ports": [],
+    "new_endpoints": [],
+    "new_findings": []
+  }
+}
