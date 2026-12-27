@@ -8,7 +8,7 @@
 
 ## 1. 근본 원인 (소스 레벨)
 
-`targets/02-openboard/templates/post.html:35`
+`lab/targets/02-openboard/templates/post.html:35`
 ```jinja
 <div class="ctext">{{ c['body']|safe }}</div>
 ```
